@@ -1,0 +1,6 @@
+---
+- name: Validate connectivity to all hosts
+  hosts: all
+  gather_facts: false
+  roles:
+    - connect_test

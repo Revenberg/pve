@@ -1,0 +1,12 @@
+---
+- name: Test SSH connectivity
+  ansible.builtin.ping:
+
+- name: Show host identity
+  ansible.builtin.command: hostname
+  register: hostname_cmd
+  changed_when: false
+
+- name: Print host identity
+  ansible.builtin.debug:
+    msg: "Connected to {{ inventory_hostname }} ({{ hostname_cmd.stdout }})"

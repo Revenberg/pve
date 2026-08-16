@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Optional subnet sweep, defaults to /22 blocks 192.168.0.0 - 192.168.3.255
+# Optional subnet sweep, defaults to /22: 192.168.0.0 - 192.168.3.255
 BASE_PREFIX="${BASE_PREFIX:-192.168}"
 START_OCTET="${START_OCTET:-0}"
 END_OCTET="${END_OCTET:-3}"

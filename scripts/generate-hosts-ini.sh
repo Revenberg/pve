@@ -6,13 +6,12 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 INVENTORY_FILE="${1:-$REPO_ROOT/ansible/inventories/hosts.ini}"
 DEFAULT_USER="${ANSIBLE_USER:-ansible}"
 
-map_output="$($SCRIPT_DIR/vm-ip-map.sh)"
-
+MAP_OUTPUT="$($SCRIPT_DIR/vm-ip-map.sh)"
 mkdir -p "$(dirname "$INVENTORY_FILE")"
 
 {
   echo "[all]"
-  echo "$map_output" | awk 'NR>1 && $4!="no-ip" { printf "%s ansible_host=%s ansible_user=%s\n", $2, $4, ENVIRON["DEFAULT_USER"] }'
+  echo "$MAP_OUTPUT" | awk -v user="$DEFAULT_USER" 'NR>1 && $4!="no-ip" { printf "%s ansible_host=%s ansible_user=%s\n", $2, $4, user }'
   echo
   echo "[all:vars]"
   echo "ansible_python_interpreter=/usr/bin/python3"

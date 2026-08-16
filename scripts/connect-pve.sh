@@ -6,7 +6,6 @@ set -euo pipefail
 # Environment overrides:
 #   PVE_USER, PVE_HOST, PASSWORD_FILE, REMOTE_CMD
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEFAULT_PASSWORD_FILE="$HOME/Documents/GitHub/ansible.password"
 PASSWORD_FILE="${PASSWORD_FILE:-$DEFAULT_PASSWORD_FILE}"
 PVE_USER="${PVE_USER:-${1:-ansible}}"
